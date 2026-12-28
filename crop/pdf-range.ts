@@ -7,7 +7,7 @@ const HELP = `
 pdf-range - extract a page range from a PDF file
 
 Usage:
-  node pdf-range.js <input.pdf> <range> [output.pdf]
+  node pdf-range.ts <input.pdf> <range> [output.pdf]
 
 Arguments:
   input.pdf   Path to the source PDF file.
@@ -16,11 +16,11 @@ Arguments:
   output.pdf  Optional output path. Defaults to <input>-pages-<range>.pdf
 
 Examples:
-  node pdf-range.js report.pdf 1-5
-  node pdf-range.js report.pdf 2-4,7,9-11 excerpt.pdf
+  node pdf-range.ts report.pdf 1-5
+  node pdf-range.ts report.pdf 2-4,7,9-11 excerpt.pdf
 `;
 
-function fail(msg) {
+function fail(msg: string): never {
   console.error('Error: ' + msg);
   console.error(HELP);
   process.exit(1);
@@ -30,8 +30,8 @@ function fail(msg) {
  * Parse a range string like "3", "1-5", "2-4,7,9-11" into a sorted,
  * de-duplicated array of 1-based page numbers.
  */
-export function parseRange(str) {
-  const pages = new Set();
+export function parseRange(str: string): number[] {
+  const pages = new Set<number>();
   for (const part of str.split(',')) {
     const token = part.trim();
     if (!token) continue;
@@ -46,13 +46,13 @@ export function parseRange(str) {
   return [...pages].sort((a, b) => a - b);
 }
 
-function basenameNoExt(path) {
+function basenameNoExt(path: string): string {
   const base = path.replace(/\\/g, '/').split('/').pop() || 'output';
   const dot = base.lastIndexOf('.');
   return dot > 0 ? base.slice(0, dot) : base;
 }
 
-async function main() {
+async function main(): Promise<void> {
   const args = process.argv.slice(2);
   if (args.length < 2 || args[0] === '-h' || args[0] === '--help') {
     console.log(HELP);
@@ -83,7 +83,7 @@ async function main() {
   console.log(`Wrote ${copied.length} page(s) -> ${outPath}`);
 }
 
-main().catch((err) => {
-  console.error('Error: ' + (err?.message || err));
+main().catch((err: unknown) => {
+  console.error('Error: ' + (err instanceof Error ? err.message : String(err)));
   process.exit(1);
 });

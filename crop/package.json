@@ -4,10 +4,14 @@
   "description": "Extract a page range from a PDF file into a new PDF",
   "type": "module",
   "bin": {
-    "pdf-range": "./pdf-range.js"
+    "pdf-range": "./pdf-range.ts"
+  },
+  "engines": {
+    "node": ">=22.18"
   },
   "scripts": {
-    "start": "node pdf-range.js"
+    "start": "node pdf-range.ts",
+    "typecheck": "tsc"
   },
   "dependencies": {
     "pdf-lib": "^1.17.1"

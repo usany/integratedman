@@ -7,23 +7,23 @@ const HELP = `
 pdf-merge - merge multiple PDF files into one
 
 Usage:
-  node pdf-merge.js <input1.pdf> <input2.pdf> [...] <output.pdf>
+  node pdf-merge.ts <input1.pdf> <input2.pdf> [...] <output.pdf>
 
 Arguments:
   input.pdf   One or more source PDF files, in the order to merge.
   output.pdf  Output path. Must come last.
 
 Example:
-  node pdf-merge.js a.pdf b.pdf c.pdf combined.pdf
+  node pdf-merge.ts a.pdf b.pdf c.pdf combined.pdf
 `;
 
-function fail(msg) {
+function fail(msg: string): never {
   console.error('Error: ' + msg);
   console.error(HELP);
   process.exit(1);
 }
 
-async function main() {
+async function main(): Promise<void> {
   const args = process.argv.slice(2);
   if (args.length < 3 || args[0] === '-h' || args[0] === '--help') {
     console.log(HELP);
@@ -50,7 +50,7 @@ async function main() {
   console.log(`Wrote ${totalPages} page(s) -> ${outputPath}`);
 }
 
-main().catch((err) => {
-  console.error('Error: ' + (err?.message || err));
+main().catch((err: unknown) => {
+  console.error('Error: ' + (err instanceof Error ? err.message : String(err)));
   process.exit(1);
 });
