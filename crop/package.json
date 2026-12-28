@@ -1,0 +1,16 @@
+{
+  "name": "pdf-range",
+  "version": "1.0.0",
+  "description": "Extract a page range from a PDF file into a new PDF",
+  "type": "module",
+  "bin": {
+    "pdf-range": "./pdf-range.js"
+  },
+  "scripts": {
+    "start": "node pdf-range.js"
+  },
+  "dependencies": {
+    "pdf-lib": "^1.17.1"
+  },
+  "license": "MIT"
+}
